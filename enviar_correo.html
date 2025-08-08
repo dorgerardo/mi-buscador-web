@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enviar Correo</title>
+</head>
+<body>
+    <h1>Enviar correo a {{ nombre }}</h1>
+    <form action="/enviar_correo" method="post" enctype="multipart/form-data">
+        <label for="destinatario">Destinatario:</label><br>
+        <input type="text" id="destinatario" name="destinatario" value="{{ correo }}" readonly><br><br>
+        
+        <label for="asunto">Asunto:</label><br>
+        <input type="text" id="asunto" name="asunto" required><br><br>
+        
+        <label for="cuerpo">Cuerpo del mensaje:</label><br>
+        <textarea id="cuerpo" name="cuerpo" rows="10" cols="50" required></textarea><br><br>
+        
+        <label for="adjunto">Adjuntar archivo:</label><br>
+        <input type="file" id="adjunto" name="adjunto"><br><br>
+        
+        <button type="submit">Enviar Correo</button>
+    </form>
+</body>
+</html>
